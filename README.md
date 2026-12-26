@@ -67,7 +67,7 @@ NUXT_PUBLIC_SITE_URL=https://domain.jpprofessionals.de
 | `pnpm dev` | Development server |
 | `pnpm build` | Production static build |
 | `pnpm preview` | Preview with Wrangler Pages |
-| `pnpm deploy` | Deploy to Cloudflare Pages project `domain-checker` |
+| `pnpm run deploy` | Deploy to Cloudflare Pages project `domain-checker` |
 | `pnpm lint` / `pnpm lint:fix` | ESLint |
 | `pnpm typecheck` | TypeScript |
 | `pnpm test` / `pnpm test:coverage` | Vitest |
@@ -78,7 +78,7 @@ Primary target is **Cloudflare Pages** (static output from Nitro preset `cloudfl
 
 ```bash
 pnpm build
-pnpm deploy
+pnpm run deploy
 ```
 
 Or connect the GitHub repo to Cloudflare Pages and set:

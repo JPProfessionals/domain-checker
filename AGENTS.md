@@ -13,7 +13,7 @@ pnpm lint
 pnpm typecheck
 pnpm build
 pnpm preview    # wrangler pages
-pnpm deploy
+pnpm run deploy
 ```
 
 Requires Node **22.17+** and pnpm **9.x** (`packageManager` field).
