@@ -1,6 +1,7 @@
 {
   "name": "nuxt-jpp-domain-checker",
   "private": false,
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@9.15.9",
   "engines": {
@@ -20,6 +21,8 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^6.0.0",
+    "@fontsource-variable/geist-mono": "^6.0.0",
     "@iconify-json/circle-flags": "^1.2.15",
     "@iconify-json/heroicons": "^1.2.3",
     "@iconify-json/simple-icons": "^1.2.107",

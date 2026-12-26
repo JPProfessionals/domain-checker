@@ -237,6 +237,29 @@ function displayName(result: DomainResult): string {
   return result.displayDomain ?? result.domain
 }
 
+/** Name and TLD, only to color them separately. */
+function nameParts(result: DomainResult): [name: string, tld: string] {
+  const name = displayName(result)
+  const dot = name.indexOf('.')
+  return dot < 0 ? [name, ''] : [name.slice(0, dot), name.slice(dot)]
+}
+
+function cardUi(result: DomainResult) {
+  const tag = result.error
+    ? 'bg-failed-tint text-failed'
+    // On the tinted card the tag needs the plain card plane to stand out
+    : result.available ? 'bg-elevated text-free' : 'bg-taken-tint text-taken'
+  return {
+    root: result.available && !result.error ? 'bg-free-tint' : '',
+    container: 'min-w-0',
+    wrapper: 'min-w-0',
+    body: 'w-full min-w-0',
+    title: 'font-mono text-xl xl:text-2xl',
+    description: `mt-3 inline-flex max-w-full items-start gap-1.5 rounded-full px-3 py-1 text-sm font-medium ${tag}`,
+    footer: 'w-full flex flex-wrap gap-2 pt-5',
+  }
+}
+
 async function copyDomain(name: string) {
   try {
     await navigator.clipboard.writeText(name)
@@ -271,12 +294,15 @@ async function onRetry(domain: string) {
       :title="$t('header.title')"
       :description="$t('header.subTitle')"
       :ui="{
-        container: 'py-8 sm:py-12 lg:py-16',
-        title: 'text-3xl sm:text-5xl',
-        description: 'mt-3 sm:mt-4 text-base sm:text-lg',
-        body: 'mt-6 sm:mt-8 mx-auto w-full max-w-3xl text-left',
+        container: 'py-8 pb-16 sm:py-16 lg:py-24 lg:pb-16',
+        title: 'hero-rise text-3xl sm:text-6xl',
+        description: 'hero-rise [animation-delay:80ms] mt-3 sm:mt-5 text-base sm:text-xl',
+        body: 'hero-rise [animation-delay:160ms] mt-8 sm:mt-12 mx-auto w-full max-w-4xl text-left',
       }"
     >
+      <template #top>
+        <HeroBackdrop :active="loading" />
+      </template>
       <template #body>
         <UForm
           id="check"
@@ -285,7 +311,7 @@ async function onRetry(domain: string) {
           :loading-auto="false"
           @submit="onSubmit"
         >
-          <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_14rem] gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_17rem] gap-3">
             <UFormField
               :label="$t('search.form.inputLabel')"
               name="search"
@@ -308,8 +334,9 @@ async function onRetry(domain: string) {
                 size="xl"
                 class="w-full"
                 :ui="{
-                  base: 'pe-22 pointer-coarse:pe-26 pointer-coarse:min-h-13',
-                  trailing: 'pe-1 gap-1',
+                  base: 'min-h-16 ps-12 pe-27 font-mono text-base sm:text-xl',
+                  leading: 'ps-4',
+                  trailing: 'pe-2 gap-1',
                 }"
                 :placeholder="$t('search.form.inputPlaceholder')"
               >
@@ -319,14 +346,14 @@ async function onRetry(domain: string) {
                     color="neutral"
                     variant="ghost"
                     icon="i-heroicons-x-mark-20-solid"
-                    class="pointer-coarse:size-11 justify-center"
+                    class="size-11 rounded-md justify-center"
                     :aria-label="$t('search.form.clearButtonAriaLabel')"
                     @click="clearSearch"
                   />
                   <UButton
                     icon="i-heroicons-magnifying-glass-solid"
                     type="submit"
-                    class="pointer-coarse:size-11 justify-center"
+                    class="size-12 rounded-md justify-center"
                     :aria-label="$t('search.form.submitButtonAriaLabel')"
                   />
                 </template>
@@ -350,7 +377,7 @@ async function onRetry(domain: string) {
                   placeholder: $t('search.form.selectMenuSearchablePlaceholder'),
                   // Do not cover the list with the on-screen keyboard right away
                   autofocus: !isCoarsePointer,
-                  ui: { base: 'pointer-coarse:min-h-11' },
+                  ui: { base: 'pointer-coarse:min-h-11 font-mono text-base md:text-base' },
                 }"
                 :items="filteredTlds"
                 :virtualize="{ estimateSize: isCoarsePointer ? 44 : 40, overscan: 15 }"
@@ -358,10 +385,10 @@ async function onRetry(domain: string) {
                 :ui="{
                   content: 'min-w-[min(20rem,calc(100vw-2rem))] max-h-[min(450px,var(--reka-combobox-content-available-height))]',
                   viewport: 'max-h-[300px]',
-                  item: 'pointer-coarse:min-h-11 pointer-coarse:items-center',
+                  item: 'font-mono pointer-coarse:min-h-11 pointer-coarse:items-center',
                   input: 'shrink-0',
                 }"
-                class="w-full pointer-coarse:min-h-13"
+                class="w-full min-h-16 px-4 font-mono"
                 :aria-label="`${$t('search.form.selectMenuLabel')}: ${tldSummary}`"
                 @open="searchTerm = ''"
               >
@@ -383,8 +410,9 @@ async function onRetry(domain: string) {
                         v-for="filter in tldTypeFilters"
                         :key="filter.value"
                         size="xs"
+                        color="neutral"
                         class="pointer-coarse:min-h-11 pointer-coarse:px-3"
-                        :variant="tldTypeFilter === filter.value ? 'solid' : 'outline'"
+                        :variant="tldTypeFilter === filter.value ? 'solid' : 'soft'"
                         :aria-pressed="tldTypeFilter === filter.value"
                         @click="tldTypeFilter = filter.value"
                       >
@@ -456,7 +484,8 @@ async function onRetry(domain: string) {
         :title="$t('notifications.errorTitle')"
         :description="error"
         icon="i-heroicons-exclamation-circle"
-        variant="outline"
+        variant="soft"
+        class="mb-8"
         :ui="{
           leadingIcon: 'text-error size-8',
         }"
@@ -470,7 +499,7 @@ async function onRetry(domain: string) {
         <h2
           v-if="hasResults"
           id="results-heading"
-          class="text-2xl font-bold text-highlighted"
+          class="text-2xl font-semibold tracking-tight text-highlighted"
         >
           {{ $t('search.title') }}
         </h2>
@@ -483,7 +512,7 @@ async function onRetry(domain: string) {
           id="resultCards"
           name="list"
           tag="ul"
-          class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"
+          class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5"
         >
           <UPageCard
             v-for="result in domainsResults.domains"
@@ -492,41 +521,46 @@ async function onRetry(domain: string) {
             as="li"
             tabindex="-1"
             class="min-w-0"
-            :icon="
-              result.error
-                ? 'i-heroicons-exclamation-triangle'
-                : result.available
-                  ? 'i-heroicons-lock-open'
-                  : 'i-heroicons-lock-closed'
-            "
-            variant="outline"
-            :ui="{
-              container: 'min-w-0',
-              wrapper: 'min-w-0',
-              body: 'w-full min-w-0',
-              footer: 'w-full flex flex-wrap gap-2',
-              leadingIcon: result.error
-                ? 'text-warning size-8'
-                : result.available ? 'text-success size-8' : 'text-error size-8',
-            }"
-            :description="
-              result.error
-                ? $t('result.domainError')
-                : result.available
-                  ? $t('result.domainAvailable')
-                  : $t('result.domainUsed')
-            "
+            variant="soft"
+            :ui="cardUi(result)"
           >
             <template #title>
-              <h3 class="wrap-anywhere">
-                {{ displayName(result) }}
+              <h3
+                class="wrap-anywhere"
+                :class="result.available || result.error ? 'text-highlighted' : 'text-toned'"
+              >
+                {{ nameParts(result)[0] }}<span
+                  class="inline-block max-w-full"
+                  :class="result.error ? 'text-warning' : result.available ? 'text-primary' : 'text-muted'"
+                >{{ nameParts(result)[1] }}</span>
               </h3>
+            </template>
+            <template #description>
+              <UIcon
+                :name="
+                  result.error
+                    ? 'i-heroicons-exclamation-triangle'
+                    : result.available
+                      ? 'i-heroicons-lock-open'
+                      : 'i-heroicons-lock-closed'
+                "
+                class="mt-0.5 size-4 shrink-0"
+              />
+              <span class="min-w-0">
+                {{
+                  result.error
+                    ? $t('result.domainError')
+                    : result.available
+                      ? $t('result.domainAvailable')
+                      : $t('result.domainUsed')
+                }}
+              </span>
             </template>
             <template #footer>
               <UButton
                 v-if="result.error"
                 color="neutral"
-                variant="outline"
+                variant="soft"
                 icon="i-heroicons-arrow-path"
                 class="pointer-coarse:min-h-11"
                 :loading="retrying.includes(result.domain)"
@@ -539,9 +573,9 @@ async function onRetry(domain: string) {
                 <UButton
                   v-if="result.available"
                   color="neutral"
-                  variant="outline"
+                  variant="soft"
                   icon="i-heroicons-clipboard-document"
-                  class="pointer-coarse:min-h-11"
+                  class="bg-elevated pointer-coarse:min-h-11"
                   :aria-label="`${$t('result.copy')}: ${displayName(result)}`"
                   @click="copyDomain(displayName(result))"
                 >
@@ -553,9 +587,10 @@ async function onRetry(domain: string) {
                   target="_blank"
                   rel="noopener noreferrer"
                   color="neutral"
-                  variant="outline"
+                  variant="soft"
                   trailing-icon="i-heroicons-arrow-top-right-on-square"
                   class="pointer-coarse:min-h-11"
+                  :class="{ 'bg-elevated': result.available }"
                   :aria-label="`${$t('result.whois')}: ${displayName(result)} (${$t('result.opensInNewTab')})`"
                 >
                   {{ $t('result.whois') }}

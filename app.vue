@@ -60,7 +60,9 @@ useHead({
   title: t('global.seoTitle'),
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-    { name: 'theme-color', content: '#14b8a6' },
+    // --ui-bg from main.css
+    { name: 'theme-color', content: '#f5f5f7', media: '(prefers-color-scheme: light)' },
+    { name: 'theme-color', content: '#070d0d', media: '(prefers-color-scheme: dark)' },
     { name: 'author', content: 'JPProfessionals' },
     // Searches live in the URL: never send more than the origin as Referer
     { name: 'referrer', content: 'strict-origin' },
@@ -104,9 +106,9 @@ const availableLocales = computed(() => {
         }"
       >
         <template #title>
-          <p class="text-sm md:text-base font-bold flex items-center gap-1 whitespace-nowrap">
+          <p class="text-sm md:text-base font-semibold tracking-tight flex items-center gap-1 whitespace-nowrap">
             Domain Checker
-            <UBadge label="Open Source" variant="subtle" class="hidden sm:inline-flex mb-0.5 ml-1" />
+            <UBadge label="Open Source" color="neutral" variant="soft" class="hidden sm:inline-flex ml-1 tracking-normal" />
           </p>
         </template>
 
