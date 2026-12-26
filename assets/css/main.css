@@ -1,2 +1,15 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+/*
+ * Nuxt UI uses shade 500 in light mode, which fails WCAG AA against white
+ * (emerald-500: 2.47:1). Shade 700 is >= 4.5:1. Dark mode keeps the default shade 400.
+ */
+:root:not(.dark) {
+  --ui-primary: var(--ui-color-primary-700);
+  --ui-secondary: var(--ui-color-secondary-700);
+  --ui-success: var(--ui-color-success-700);
+  --ui-info: var(--ui-color-info-700);
+  --ui-warning: var(--ui-color-warning-700);
+  --ui-error: var(--ui-color-error-700);
+}

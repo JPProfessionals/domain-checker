@@ -87,6 +87,7 @@ describe('useDomainChecker', () => {
     await checkDomains('example', longTlds)
 
     expect(error.value).toBe('notifications.tooManyTlds')
+    expect(mockFetch).not.toHaveBeenCalled()
   })
 
   it('should handle no base domain error', async () => {
@@ -98,7 +99,7 @@ describe('useDomainChecker', () => {
 
   it('should reject invalid base domain labels', async () => {
     const { checkDomains, error } = useDomainChecker()
-    await checkDomains('ex', ['.com'])
+    await checkDomains('ex_', ['.com'])
 
     expect(error.value).toBe('notifications.noDomainProvided')
   })
@@ -168,5 +169,132 @@ describe('useDomainChecker', () => {
     // run1's late results must NOT overwrite or pollute run2
     expect(domainsResults.value.domains.map(d => d.domain)).toEqual(['fast.org'])
     expect(loading.value).toBe(false)
+  })
+
+  it('should look up the ASCII name and expose the Unicode name for display', async () => {
+    mockFetch.mockResolvedValue({ Status: 3 })
+
+    const { checkDomains, domainsResults, total } = useDomainChecker()
+    await checkDomains('xn--mnchen-3ya', ['.de'], 'münchen')
+
+    expect(mockFetch.mock.calls[0]![0]).toContain('name=xn--mnchen-3ya.de&')
+    expect(domainsResults.value.domains[0]).toMatchObject({
+      domain: 'xn--mnchen-3ya.de',
+      displayDomain: 'münchen.de',
+    })
+    expect(total.value).toBe(1)
+  })
+})
+
+describe('retryDomain', () => {
+  const abortError = () => new DOMException('Aborted', 'AbortError')
+
+  /** Runs a search in which every lookup fails, then clears the mock. */
+  async function setupFailed(tlds: string[]) {
+    mockFetch.mockRejectedValue(new Error('Network error'))
+    const checker = useDomainChecker()
+    await checker.checkDomains('example', tlds, 'Example')
+    mockFetch.mockReset()
+    return checker
+  }
+
+  beforeEach(() => {
+    mockFetch.mockReset()
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+
+  it('replaces only the retried result', async () => {
+    const { retryDomain, domainsResults, retrying } = await setupFailed(['.com', '.net'])
+    mockFetch.mockResolvedValue({ Status: 3 })
+
+    const retry = retryDomain('example.com')
+    expect(retrying.value).toEqual(['example.com'])
+    await retry
+
+    expect(domainsResults.value.domains).toEqual([
+      { id: 'example.com', domain: 'example.com', displayDomain: 'Example.com', available: true },
+      { id: 'example.net', domain: 'example.net', displayDomain: 'Example.net', available: false, error: true },
+    ])
+    expect(retrying.value).toEqual([])
+  })
+
+  it('keeps the error state if the retry fails again', async () => {
+    const { retryDomain, domainsResults, retrying } = await setupFailed(['.com'])
+    mockFetch.mockRejectedValue(new Error('Still down'))
+
+    await retryDomain('example.com')
+
+    expect(domainsResults.value.domains[0]).toMatchObject({ available: false, error: true })
+    expect(retrying.value).toEqual([])
+  })
+
+  it('ignores duplicate retries, unknown domains and domains without an error', async () => {
+    const { retryDomain, domainsResults } = await setupFailed(['.com'])
+    mockFetch.mockResolvedValue({ Status: 0, Answer: [{}] })
+
+    await Promise.all([retryDomain('example.com'), retryDomain('example.com')])
+    expect(mockFetch).toHaveBeenCalledTimes(1)
+    expect(domainsResults.value.domains[0]!.error).toBeUndefined()
+
+    await retryDomain('example.com')
+    await retryDomain('other.com')
+    expect(mockFetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('is aborted by a new search without throwing or touching its results', async () => {
+    const { checkDomains, retryDomain, domainsResults, retrying } = await setupFailed(['.com'])
+    mockFetch.mockImplementation((url: string, init: { signal: AbortSignal }) =>
+      url.includes('example.com')
+        ? new Promise((_, reject) => {
+          init.signal.addEventListener('abort', () => reject(abortError()))
+        })
+        : Promise.resolve({ Status: 3 })
+    )
+
+    const retry = retryDomain('example.com')
+    await checkDomains('fast', ['.org'])
+    await expect(retry).resolves.toBeUndefined()
+
+    expect(domainsResults.value.domains.map(d => d.domain)).toEqual(['fast.org'])
+    expect(retrying.value).toEqual([])
+  })
+
+  it('discards a late retry result that ignored the abort', async () => {
+    const { checkDomains, retryDomain, domainsResults } = await setupFailed(['.com'])
+    let resolveRetry!: (value: unknown) => void
+    mockFetch.mockImplementationOnce(() => new Promise(resolve => { resolveRetry = resolve }))
+    mockFetch.mockRejectedValue(new Error('Network error'))
+
+    const retry = retryDomain('example.com')
+    // Same domain again, fails again: the stale retry must not overwrite it
+    await checkDomains('example', ['.com'])
+    resolveRetry({ Status: 0, Answer: [{}] })
+    await retry
+
+    expect(domainsResults.value.domains).toHaveLength(1)
+    expect(domainsResults.value.domains[0]!.error).toBe(true)
+  })
+
+  it('keeps a retry result when the running search adds its next batch', async () => {
+    const { checkDomains, retryDomain, domainsResults } = useDomainChecker()
+    const tlds = ['.a', '.b', '.c', '.d', '.e', '.f']
+    let failA = true
+    let releaseF!: () => void
+    const gate = new Promise<void>(resolve => { releaseF = resolve })
+    mockFetch.mockImplementation(async (url: string) => {
+      if (url.includes('example.f')) await gate
+      if (url.includes('example.a') && failA) throw new Error('Network error')
+      return { Status: 3 }
+    })
+
+    const run = checkDomains('example', tlds)
+    await vi.waitFor(() => expect(domainsResults.value.domains).toHaveLength(5))
+    failA = false
+    await retryDomain('example.a')
+    releaseF()
+    await run
+
+    expect(domainsResults.value.domains).toHaveLength(6)
+    expect(domainsResults.value.domains[0]).toMatchObject({ domain: 'example.a', available: true })
   })
 })

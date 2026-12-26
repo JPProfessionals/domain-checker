@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
+import { de, en } from '@nuxt/ui/locale'
 
 const { t } = useI18n()
 const { locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
+
+// Localizes the built-in labels of Nuxt UI (menu toggle, color mode, toasts, …)
+const uiLocale = computed(() => (locale.value === 'de' ? de : en))
 
 const links = computed<NavigationMenuItem[]>(() => [
   {
@@ -14,6 +18,17 @@ const links = computed<NavigationMenuItem[]>(() => [
   {
     label: t('global.privacyPolicy'),
     to: 'https://github.com/JPProfessionals/domain-checker/blob/main/PRIVACY.md',
+    target: '_blank',
+  },
+])
+
+// The header has no room for the GitHub icon on phones, so it moves into the menu there.
+const mobileLinks = computed<NavigationMenuItem[]>(() => [
+  ...links.value,
+  {
+    label: 'GitHub',
+    icon: 'i-simple-icons-github',
+    to: 'https://github.com/jpprofessionals/domain-checker',
     target: '_blank',
   },
 ])
@@ -76,9 +91,16 @@ const availableLocales = computed(() => {
 </script>
 
 <template>
-  <UApp>
-    <div class="min-h-[100dvh] w-full flex flex-col">
-      <UHeader title="Domain Checker">
+  <UApp :locale="uiLocale">
+    <div class="min-h-dvh w-full flex flex-col">
+      <UHeader
+        title="Domain Checker"
+        :ui="{
+          title: 'pointer-coarse:min-h-11 pointer-coarse:items-center',
+          right: 'gap-0 sm:gap-1.5',
+          toggle: 'pointer-coarse:size-11 pointer-coarse:justify-center',
+        }"
+      >
         <template #title>
           <p class="text-sm md:text-base font-bold flex items-center gap-1 whitespace-nowrap">
             Domain Checker
@@ -97,7 +119,7 @@ const availableLocales = computed(() => {
             :to="switchLocalePath(localeLang.code)"
             :locale="false"
             :aria-label="localeLang.name"
-            class="shrink-0"
+            class="shrink-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11 justify-center"
             @click="rememberLocale(localeLang.code)"
           >
             <span class="hidden sm:inline">{{ localeLang.name }}</span>
@@ -105,7 +127,7 @@ const availableLocales = computed(() => {
               <UIcon :name="'i-circle-flags-' + localeLang.code" />
             </template>
           </UButton>
-          <UColorModeButton />
+          <UColorModeButton class="pointer-coarse:size-11 justify-center" />
 
           <UButton
             to="https://github.com/jpprofessionals/domain-checker"
@@ -114,19 +136,21 @@ const availableLocales = computed(() => {
             aria-label="GitHub"
             color="neutral"
             variant="ghost"
+            class="hidden sm:inline-flex pointer-coarse:size-11 justify-center"
           />
         </template>
 
         <template #body>
           <UNavigationMenu
-            :items="links"
+            :items="mobileLinks"
             orientation="vertical"
             class="-mx-2.5"
+            :ui="{ link: 'pointer-coarse:min-h-11' }"
           />
         </template>
       </UHeader>
 
-      <UMain class="flex-1 flex flex-col">
+      <UMain class="min-h-0 flex-1 flex flex-col">
         <NuxtPage class="flex-1 flex flex-col" />
       </UMain>
     </div>
