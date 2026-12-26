@@ -6,6 +6,8 @@ export interface DomainResult {
   /** Lookup failed (network/DoH error) — availability unknown. */
   error?: boolean;
   domain: string;
+  /** Unicode form of `domain` for display (IDN). */
+  displayDomain?: string;
   currency?: string;
   definitive?: boolean;
   period?: number;

@@ -31,6 +31,10 @@ export const useDomainChecker = () => {
   const loading = ref(false)
   const error = ref('')
   const domainsResults = ref<DomainsResult>({ domains: [] })
+  /** Number of domains in the current run (for "x of y checked"). */
+  const total = ref(0)
+  /** Domains with a manual retry in flight. */
+  const retrying = ref<string[]>([])
 
   // Request generation fencing and abort coordination to prevent stale async races
   let activeRunId = 0
@@ -66,7 +70,11 @@ export const useDomainChecker = () => {
     }
   }
 
-  const checkDomains = async (baseDomain: string, tlds: string[]) => {
+  /**
+   * @param baseDomain ASCII label (Punycode for IDNs)
+   * @param displayName the same label in Unicode, only used for display
+   */
+  const checkDomains = async (baseDomain: string, tlds: string[], displayName = baseDomain) => {
     // Cancel any inflight check and bump the run fence
     activeAbortController?.abort()
     const abortController = new AbortController()
@@ -76,9 +84,11 @@ export const useDomainChecker = () => {
     loading.value = true
     error.value = ''
     domainsResults.value = { domains: [] }
+    total.value = 0
+    retrying.value = []
 
     if (tlds.length > MAX_TLDS_PER_CHECK) {
-      error.value = t('notifications.tooManyTlds')
+      error.value = t('notifications.tooManyTlds', { count: tlds.length, max: MAX_TLDS_PER_CHECK })
       loading.value = false
       return
     }
@@ -104,8 +114,11 @@ export const useDomainChecker = () => {
       return
     }
 
-    const domainsToCheck = safeTlds.map(tld => `${baseDomain}${tld}`)
-    const results: DomainResult[] = []
+    const domainsToCheck = safeTlds.map(tld => ({
+      domain: `${baseDomain}${tld}`,
+      displayDomain: `${displayName}${tld}`,
+    }))
+    total.value = domainsToCheck.length
 
     try {
       for (let i = 0; i < domainsToCheck.length; i += DOH_CONCURRENCY_LIMIT) {
@@ -115,16 +128,19 @@ export const useDomainChecker = () => {
 
         const batch = domainsToCheck.slice(i, i + DOH_CONCURRENCY_LIMIT)
         const batchResults = await Promise.all(
-          batch.map(d => checkDomainAvailability(d, abortController.signal))
+          batch.map(async ({ domain, displayDomain }) => ({
+            ...await checkDomainAvailability(domain, abortController.signal),
+            displayDomain,
+          }))
         )
 
         if (runId !== activeRunId || abortController.signal.aborted) {
           return
         }
 
-        results.push(...batchResults)
-        // Update results progressively for better UX
-        domainsResults.value.domains = [...results]
+        // Update results progressively for better UX. Append to the live list so that
+        // results of retries finished in the meantime are kept.
+        domainsResults.value.domains = [...domainsResults.value.domains, ...batchResults]
       }
     } catch (err) {
       if ((err as Error)?.name === 'AbortError' || runId !== activeRunId) {
@@ -138,10 +154,37 @@ export const useDomainChecker = () => {
     }
   }
 
+  /** Re-check a single failed domain of the current run. */
+  const retryDomain = async (domain: string) => {
+    const runId = activeRunId
+    const signal = activeAbortController?.signal
+    const failed = domainsResults.value.domains.find(result => result.domain === domain)
+    if (!failed?.error || retrying.value.includes(domain)) return
+
+    retrying.value = [...retrying.value, domain]
+    try {
+      const result = await checkDomainAvailability(domain, signal)
+      // A newer search owns the result list now
+      if (runId !== activeRunId) return
+      domainsResults.value.domains = domainsResults.value.domains.map(entry =>
+        entry.domain === domain ? { ...result, displayDomain: entry.displayDomain } : entry
+      )
+    } catch (err) {
+      if ((err as Error)?.name !== 'AbortError') throw err
+    } finally {
+      if (runId === activeRunId) {
+        retrying.value = retrying.value.filter(entry => entry !== domain)
+      }
+    }
+  }
+
   return {
     loading: readonly(loading),
     error: readonly(error),
     domainsResults: readonly(domainsResults),
+    total: readonly(total),
+    retrying: readonly(retrying),
     checkDomains,
+    retryDomain,
   }
 }

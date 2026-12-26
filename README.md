@@ -102,11 +102,12 @@ Prefer Cloudflare Pages for production; Docker is for local/offline demos.
 
 | Rule | Value |
 |------|--------|
-| Domain label length | 3–63 characters |
-| Label charset | Alphanumeric + hyphens (no TLD in the input field) |
+| Domain label length | 1–63 characters (Punycode form for IDNs) |
+| Label charset | Alphanumeric + hyphens; umlauts/IDNs are looked up as Punycode |
+| Pasted input | `example.com` or `https://www.example.de/path` is split into label + TLD |
 | TLDs per check | Max **50** (allowlisted from `data/tlds.json`) |
 | DoH concurrency | 5 parallel lookups |
-| Deep links | `?search=` and `?tlds=` are validated / allowlisted before auto-search |
+| Deep links | `?search=` and `?tlds=` are validated / allowlisted before auto-search; the URL is updated after each search (`?search=example&tlds=com,de`) |
 
 ## Environment variables
 

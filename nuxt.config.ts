@@ -42,11 +42,32 @@ export default defineNuxtConfig({
     serverBundle: 'remote',
     clientBundle: {
       scan: true,
+      // Not visible to the scanner: locale switcher flags (dynamic) and ui.icons (app.config.ts)
+      icons: [
+        'circle-flags:de',
+        'circle-flags:en',
+        'heroicons:arrow-path',
+        'heroicons:arrow-up-right',
+        'heroicons:bars-3',
+        'heroicons:check',
+        'heroicons:chevron-down',
+        'heroicons:moon',
+        'heroicons:sun',
+        'heroicons:x-mark',
+      ],
     },
   },
 
   devtools: {
     enabled: process.env.NODE_ENV === 'development',
+  },
+
+  unhead: {
+    vite: {
+      // @unhead/bundler 3.4.3 needs devframe's ctx.scope(), which the @vitejs/devtools 0.1.x
+      // pulled in by @nuxt/devtools 4.0.0-alpha.4 lacks, so `nuxt dev` crashed (DTK0014).
+      devtools: false,
+    },
   },
 
   i18n: {
@@ -55,10 +76,13 @@ export default defineNuxtConfig({
     locales: [
       {
         code: 'en',
+        // Drives <html lang>: without it site-config falls back to the default locale on /de.
+        language: 'en',
         name: 'English',
       },
       {
         code: 'de',
+        language: 'de',
         name: 'Deutsch',
       },
     ],
