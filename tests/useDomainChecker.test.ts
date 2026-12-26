@@ -244,7 +244,7 @@ describe('retryDomain', () => {
   it('is aborted by a new search without throwing or touching its results', async () => {
     const { checkDomains, retryDomain, domainsResults, retrying } = await setupFailed(['.com'])
     mockFetch.mockImplementation((url: string, init: { signal: AbortSignal }) =>
-      url.includes('example.com')
+      new URL(url).searchParams.get('name') === 'example.com'
         ? new Promise((_, reject) => {
           init.signal.addEventListener('abort', () => reject(abortError()))
         })
