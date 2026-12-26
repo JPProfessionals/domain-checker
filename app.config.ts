@@ -79,7 +79,7 @@ export default defineAppConfig({
       },
       variants: {
         variant: {
-          soft: { root: 'bg-elevated ring ring-inset ring-accented', description: 'text-muted' }
+          soft: { root: 'bg-elevated ring ring-inset ring-card', description: 'text-muted' }
         }
       }
     },

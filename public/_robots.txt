@@ -1,8 +1,7 @@
-# Robots.txt for JPP's Domain Checker
 # https://domain.jpprofessionals.de
+# Everyone is welcome, including AI crawlers. Summary for LLMs: /llms.txt
 
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://domain.jpprofessionals.de/sitemap.xml
+Sitemap: https://domain.jpprofessionals.de/sitemap_index.xml

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/domain-checker-logo.svg" alt="" width="96" height="96">
+</p>
+
 # Domain Checker
 
 Lightning-fast, real-time domain availability checker powered by **DNS-over-HTTPS (DoH)**. Built with Nuxt 4 and Nuxt UI.
@@ -91,6 +95,8 @@ NUXT_PUBLIC_SITE_URL=https://domain.jpprofessionals.de
 ## Deployment
 
 The live site runs on **Vercel**. `middleware.ts` is a Vercel Routing Middleware: it sends first-time visitors from DE/AT/CH from `/` to `/de`, and a manual language choice always wins.
+
+`vercel.json` turns off Vercel's Nuxt preset, which answers every unknown URL with `200.html` and status 200. Without it Vercel serves `dist` as plain static files and unknown URLs get `404.html` with status 404.
 
 ### Cloudflare Pages (alternative)
 

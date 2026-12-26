@@ -6,6 +6,10 @@ Character: calm, precise, Apple-like. A name typed into an address bar, answered
 
 Address bar, DNS record, name plate: what people type, compare character by character and want to own.
 
+## Logo
+
+A dot and a check mark on a teal tile: the dot of a domain, answered. Source: `public/domain-checker-logo.svg`, always in its own colours (`#0F766E`, `#5EEAD4`, white). 24 px in the header next to the name, 64 px on the error page. Full-bleed without rounded corners for the Apple touch icon and the maskable icon.
+
 ## Typography
 
 - Families: **Geist** (UI and headings) and **Geist Mono** (domain names and TLDs only, because they are compared character by character). Self-hosted through `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`, so the CSP stays `'self'`. Fallbacks: `ui-sans-serif, system-ui, sans-serif` and `ui-monospace, Consolas, monospace`.
@@ -40,7 +44,7 @@ Neutrals are cool and nearly pure, so the teal is the only hue at rest. In dark 
 
 - Base 4 px; scale 4 / 8 / 12 / 20 / 32 / 64 / 96.
 - Rhythm: 8-12 px inside a group, 64 px and more between hero and results.
-- Separation language: **outlined planes**. Fields and cards share one 1 px outline in `--ui-border-accented` (`#8A8A92` light, `#6B7876` dark), in every result state. No card shadows. Shadows only on floating layers (menu, toast).
+- Separation language: **outlined planes**. Fields and cards have a 1 px outline. Fields use `--ui-border-accented` (`#8A8A92` light, `#6B7876` dark). Cards are one step quieter with `--border-card` (`#B9B9C0` light, `#465250` dark), the same in every result state. Running text such as the FAQ gets hairlines in `--ui-border` instead of cards. No card shadows. Shadows only on floating layers (menu, toast).
 
 ## States
 
@@ -51,7 +55,7 @@ Neutrals are cool and nearly pure, so the teal is the only hue at rest. In dark 
 
 ## Backdrop and motion
 
-`HeroBackdrop.vue` is the one atmospheric element: signals travelling through a network, seen from far away. One per page, behind header and hero only; it runs out into the page colour, so the results stay calm.
+`HeroBackdrop.vue` is the one atmospheric element: signals travelling through a network, seen from far away. One per page, behind header and hero only (on the error page behind the message); it runs out into the page colour, so the results stay calm.
 
 - **Dots**: halftone grid, 14 px apart. Size and brightness follow slow waves (16 s cycle). Faded at the edges and down to 12% behind the text column.
 - **Glow**: two soft radial gradients that drift and breathe over 18 and 23 s.

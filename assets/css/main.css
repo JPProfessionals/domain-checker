@@ -30,6 +30,7 @@
   --color-taken-tint: var(--status-taken-tint);
   --color-failed: var(--status-failed);
   --color-failed-tint: var(--status-failed-tint);
+  --color-card: var(--border-card);
 }
 
 :root {
@@ -59,9 +60,11 @@
 
   --ui-border: #e3e3e7;
   --ui-border-muted: #e9e9ec;
-  /* Outline of fields and cards: 3:1 against page and field */
+  /* Outline of fields: 3:1 against page and field */
   --ui-border-accented: #8a8a92;
   --ui-border-inverted: #1d1d1f;
+  /* Outline of cards: one step quieter than the fields */
+  --border-card: #b9b9c0;
 
   /* Strength of the hero backdrop (HeroBackdrop.vue) */
   --backdrop-dots: 0.4;
@@ -98,6 +101,7 @@
   --ui-border-muted: #212b2a;
   --ui-border-accented: #6b7876;
   --ui-border-inverted: #f5f5f7;
+  --border-card: #465250;
 
   --backdrop-dots: 0.75;
   --backdrop-glow: 0.2;

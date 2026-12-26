@@ -600,6 +600,8 @@ async function onRetry(domain: string) {
           </UPageCard>
         </TransitionGroup>
       </section>
+
+      <FaqSection class="mt-16" />
     </UContainer>
   </div>
 </template>

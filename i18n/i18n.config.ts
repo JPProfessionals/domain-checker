@@ -3,12 +3,18 @@ export default defineI18nConfig(() => ({
   locale: 'en',
   messages: {
     en: {
+      // Read by nuxt-site-config, e.g. for the WebPage node of the JSON-LD
+      nuxtSiteConfig: {
+        description:
+          'Check whether a domain name is likely still available, across more than 500 TLDs and up to 50 at once. Free, open source and without ads.',
+      },
       global: {
         imprint: 'Imprint',
         privacyPolicy: 'Privacy',
-        seoTitle: 'Domain Checker',
+        seoTitle: 'Domain name checker: is it available?',
         seoDescription:
-          'This Domain checker is an open source project where you can check if a domain is already in use or available to buy.',
+          'Check whether a domain name is likely still available, across more than 500 TLDs and up to 50 at once. Free, open source and without ads.',
+        ogImageAlt: 'JPP\'s Domain Checker: check whether your domain name is available',
       },
       header: {
         title: 'JPP\'s Domain Checker',
@@ -71,15 +77,58 @@ export default defineI18nConfig(() => ({
         deselectAll: 'Deselect all',
         default: 'Default TLDs',
       },
+
+      faq: {
+        title: 'Questions and answers',
+        items: {
+          how: {
+            question: 'How does the domain check work?',
+            answer: 'Your browser asks Cloudflare\'s public DNS service (1.1.1.1) for the NS and SOA records of each domain. If there are records, the domain is taken. If there are none, it is likely available.',
+          },
+          reliable: {
+            question: 'How reliable is the result?',
+            answer: 'It is a good first hint, not a guarantee. Registered domains without public name servers as well as reserved or premium names can be misjudged. Always confirm with a registrar before you buy. A failed lookup is shown as failed, never as available.',
+          },
+          privacy: {
+            question: 'What happens to my search?',
+            answer: 'The checked domain names go from your browser to Cloudflare. Your search is also added to the page address so you can share it. If you open or reload such a link, the address can appear in the server logs of our host, Vercel. Our usage statistics do not contain the search.',
+          },
+          cost: {
+            question: 'Does it cost anything?',
+            answer: 'No. The domain checker is free and has no ads. You cannot register domains here, that is what a registrar is for.',
+          },
+          openSource: {
+            question: 'Is the domain checker open source?',
+            answer: 'Yes. The source code is on GitHub under the MIT license, so you can read, change and host it yourself.',
+          },
+        },
+      },
+      errorPage: {
+        home: 'Go to the domain checker',
+        notFound: {
+          title: 'Page not found',
+          description: 'There is nothing at this address. You can check a domain name on the home page.',
+        },
+        generic: {
+          title: 'Something went wrong',
+          description: 'The page could not be loaded. Please try again from the home page.',
+        },
+      },
     },
 
     de: {
+      // Read by nuxt-site-config, e.g. for the WebPage node of the JSON-LD
+      nuxtSiteConfig: {
+        description:
+          'Prüfe in Sekunden, ob deine Wunschdomain wahrscheinlich noch frei ist: über 500 Endungen, bis zu 50 auf einmal. Kostenlos, Open Source, ohne Werbung.',
+      },
       global: {
         imprint: 'Impressum',
         privacyPolicy: 'Datenschutz',
-        seoTitle: 'Domain Checker',
+        seoTitle: 'Domain prüfen: Ist deine Domain frei?',
         seoDescription:
-          'Dieser Domain Checker ist ein Open-Source-Projekt, mit dem du überprüfen kannst, ob eine Domain bereits verwendet wird oder zum Kauf verfügbar ist.',
+          'Prüfe in Sekunden, ob deine Wunschdomain wahrscheinlich noch frei ist: über 500 Endungen, bis zu 50 auf einmal. Kostenlos, Open Source, ohne Werbung.',
+        ogImageAlt: 'JPP\'s Domain Checker: Prüfe, ob deine Domain frei ist',
       },
       header: {
         title: 'JPP\'s Domain Checker',
@@ -139,6 +188,43 @@ export default defineI18nConfig(() => ({
         selectFirst: 'Erste {max} auswählen',
         deselectAll: 'Alle abwählen',
         default: 'Standard TLDs',
+      },
+
+      faq: {
+        title: 'Fragen und Antworten',
+        items: {
+          how: {
+            question: 'Wie wird eine Domain geprüft?',
+            answer: 'Dein Browser fragt beim öffentlichen DNS-Dienst von Cloudflare (1.1.1.1) die NS- und SOA-Einträge jeder Domain ab. Gibt es Einträge, ist die Domain vergeben. Gibt es keine, ist sie wahrscheinlich frei.',
+          },
+          reliable: {
+            question: 'Wie zuverlässig ist das Ergebnis?',
+            answer: 'Es ist ein guter erster Hinweis, aber keine Garantie. Registrierte Domains ohne öffentliche Nameserver sowie reservierte oder Premium-Namen können falsch eingeschätzt werden. Bestätige das Ergebnis vor dem Kauf immer beim Registrar. Eine fehlgeschlagene Abfrage wird als Fehler angezeigt, nie als frei.',
+          },
+          privacy: {
+            question: 'Was passiert mit meiner Suche?',
+            answer: 'Die geprüften Domainnamen gehen von deinem Browser an Cloudflare. Außerdem steht deine Suche in der Seitenadresse, damit du sie teilen kannst. Beim Öffnen oder Neuladen eines solchen Links kann die Adresse in den Server-Logs unseres Hosters Vercel auftauchen. Unsere Nutzungsstatistik enthält den Suchbegriff nicht.',
+          },
+          cost: {
+            question: 'Kostet die Domain-Prüfung etwas?',
+            answer: 'Nein. Der Domain Checker ist kostenlos und werbefrei. Registrieren kannst du Domains hier nicht, dafür brauchst du einen Registrar.',
+          },
+          openSource: {
+            question: 'Ist der Domain Checker Open Source?',
+            answer: 'Ja. Der Quellcode steht unter der MIT-Lizenz auf GitHub. Du kannst ihn lesen, anpassen und selbst hosten.',
+          },
+        },
+      },
+      errorPage: {
+        home: 'Zum Domain Checker',
+        notFound: {
+          title: 'Seite nicht gefunden',
+          description: 'Unter dieser Adresse gibt es nichts. Auf der Startseite kannst du eine Domain prüfen.',
+        },
+        generic: {
+          title: 'Etwas ist schiefgelaufen',
+          description: 'Die Seite konnte nicht geladen werden. Bitte versuche es über die Startseite noch einmal.',
+        },
       },
     },
   },

@@ -15,6 +15,8 @@ function stripUnheadSsrReplace(plugins: unknown): void {
   }
 }
 
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://domain.jpprofessionals.de'
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/ui',
@@ -35,13 +37,18 @@ export default defineNuxtConfig({
   },
 
   site: {
-    url: 'https://domain.jpprofessionals.de',
+    url: siteUrl,
     name: "JPP's Domain Checker",
     description:
       'This is a streamlined open-source domain checker designed to quickly ascertain whether a domain is available or already in use, all without the annoyance of ads!',
   },
 
   ogImage: { enabled: false },
+
+  seo: {
+    // Searches (?search=) are not pages of their own: the canonical never carries a query.
+    canonicalQueryWhitelist: [],
+  },
 
   icon: {
     serverBundle: 'remote',
@@ -76,6 +83,8 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    // Makes the hreflang links absolute
+    baseUrl: siteUrl,
     vueI18n: './i18n.config.ts', // relative to restructureDir (i18n/)
     bundle: {},
     locales: [
@@ -150,7 +159,8 @@ export default defineNuxtConfig({
       autoSubfolderIndex: true,
       // Non-prerendered locale routes boot as SPA and hit @nuxt/ui 4.9's
       // Unhead v2-only hookOnce (crash on Nuxt 4.5 / Unhead v3).
-      routes: ['/', '/de'],
+      // robots.txt is only prerendered by `nuxt generate` on its own.
+      routes: ['/', '/de', '/robots.txt'],
       crawlLinks: true,
     },
     minify: true,
