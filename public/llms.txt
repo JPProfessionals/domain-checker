@@ -14,6 +14,13 @@ Live: https://domain.jpprofessionals.de (English), https://domain.jpprofessional
 - Accepts a name, a domain or a pasted URL, including internationalized domain names.
 - Shareable links: `/?search=example&tlds=com,de`
 
+## Questions and answers
+- How does the domain check work? The browser asks Cloudflare's public DNS service (1.1.1.1) for the NS and SOA records of each domain. With records the domain is taken, without records it is likely available.
+- How reliable is the result? It is a first hint, not a guarantee. Registered domains without public name servers and reserved or premium names can be misjudged.
+- What happens to a search? The checked names go from the browser to Cloudflare. The search is also part of the page address, so opening or reloading a shared link can leave it in the server logs of the host (Vercel).
+- Does it cost anything? No, it is free and has no ads. Domains cannot be registered here.
+- Is it open source? Yes, under the MIT license.
+
 ## Privacy
 No ads. Anonymous usage statistics via Vercel Web Analytics and Speed Insights, with the search removed from the reported address. Details: https://github.com/JPProfessionals/domain-checker/blob/main/PRIVACY.md
 

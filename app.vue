@@ -5,6 +5,9 @@ import { de, en } from '@nuxt/ui/locale'
 const { t } = useI18n()
 const { locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
+const siteUrl = useSiteConfig().url
+// Only the hreflang links: canonical and og:url come from @nuxtjs/seo
+const localeHead = useLocaleHead({ seo: true })
 
 // Localizes the built-in labels of Nuxt UI (menu toggle, color mode, toasts, …)
 const uiLocale = computed(() => (locale.value === 'de' ? de : en))
@@ -33,16 +36,11 @@ const mobileLinks = computed<NavigationMenuItem[]>(() => [
   },
 ])
 
-// Structured Data (JSON-LD) for SEO
+// Structured data (JSON-LD). WebSite and WebPage come from @nuxtjs/seo, per language.
 useSchemaOrg([
-  defineWebSite({
-    name: "JPP's Domain Checker",
-    description: t('global.seoDescription'),
-    url: 'https://domain.jpprofessionals.de',
-    inLanguage: locale.value,
-  }),
   defineSoftwareApp({
     name: "JPP's Domain Checker",
+    description: () => t('global.seoDescription'),
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any',
     offers: {
@@ -57,7 +55,7 @@ useSchemaOrg([
 ])
 
 useHead({
-  title: t('global.seoTitle'),
+  title: () => t('global.seoTitle'),
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
     // --ui-bg from main.css
@@ -72,7 +70,9 @@ useHead({
     { name: 'twitter:card', content: 'summary_large_image' },
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' },
+    { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+    { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     { rel: 'manifest', href: '/site.webmanifest' },
   ],
   htmlAttrs: {
@@ -80,8 +80,20 @@ useHead({
   },
 })
 
+useHead({
+  link: () => (localeHead.value.link ?? []).filter(link => link.rel === 'alternate'),
+})
+
+const ogImage = () => `${siteUrl}/og-image-${locale.value}.png`
 useSeoMeta({
-  description: t('global.seoDescription'),
+  description: () => t('global.seoDescription'),
+  ogImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: 'image/png',
+  ogImageAlt: () => t('global.ogImageAlt'),
+  twitterImage: ogImage,
+  twitterImageAlt: () => t('global.ogImageAlt'),
 })
 
 // Remember a manual language choice so the edge middleware never auto-redirects again.
@@ -107,6 +119,7 @@ const availableLocales = computed(() => {
       >
         <template #title>
           <p class="text-sm md:text-base font-semibold tracking-tight flex items-center gap-1 whitespace-nowrap">
+            <img src="/domain-checker-logo.svg" alt="" width="24" height="24" class="mr-1 size-6">
             Domain Checker
             <UBadge label="Open Source" color="neutral" variant="soft" class="hidden sm:inline-flex ml-1 tracking-normal" />
           </p>
