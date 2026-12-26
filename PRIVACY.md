@@ -1,69 +1,63 @@
-# Privacy / Datenschutz
+# Datenschutz / Privacy
 
-**Controller / Verantwortlicher:** [JPProfessionals](https://jpprofessionals.de) · [Imprint / Impressum](https://github.com/JPProfessionals/.github/blob/master/IMPRINT.md)
+[Deutsch](#deutsch) · [English](#english) · [Impressum / Imprint](https://github.com/JPProfessionals/.github/blob/master/IMPRINT.md)
 
-This is an open-source domain availability checker. Domain lookups run in your browser against Cloudflare DNS-over-HTTPS (`1.1.1.1` / `cloudflare-dns.com`).
-
-## English
-
-### Hosting
-The public site is hosted on [Vercel](https://vercel.com).
-
-### Searches & shareable links
-- Your search is mirrored into the page address (`?search=…&tlds=…`) so you can share it. It therefore stays in your browser history.
-- Opening or reloading such a link sends the address, including the search, to our host (Vercel), where it can appear in server logs.
-- The DNS lookups send the checked domain names to Cloudflare.
-- The WHOIS links open [who.is](https://who.is) with the chosen domain.
-- Before Web Analytics and Speed Insights send a page address, we remove the search from it.
-
-### Analytics & performance
-We use **Vercel Web Analytics** and **Vercel Speed Insights** to collect anonymous usage and performance data (page views, Web Vitals). These are first-party Vercel tools, not advertising trackers.
-
-- [Vercel Privacy Policy](https://vercel.com/legal/privacy-policy)
-- [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy)
-- [Vercel Speed Insights](https://vercel.com/docs/speed-insights)
-
-### What we do **not** use
-- Marketing cookies
-- Google Analytics / GTM / Meta Pixel or similar ad trackers
-- Cookie-based locale detection
-
-### Locale & theme
-- **Locale:** URL only (`/` = English, `/de` = German). `detectBrowserLanguage` is off — no `i18n_redirected` cookie.
-- **Theme:** stored in browser `localStorage` (`nuxt-color-mode`), not a cookie.
-
-### Contact
-Questions: use the [Imprint](https://github.com/JPProfessionals/.github/blob/master/IMPRINT.md) contact details.
-
----
+Stand / Last updated: 26.12.2026
 
 ## Deutsch
 
-### Hosting
-Die öffentliche Seite wird auf [Vercel](https://vercel.com) gehostet.
+### Verantwortlicher
 
-### Suche & teilbare Links
-- Deine Suche wird in die Seitenadresse übernommen (`?search=…&tlds=…`), damit du sie teilen kannst. Sie bleibt dadurch im Browserverlauf.
-- Beim Öffnen oder Neuladen eines solchen Links wird die Adresse samt Suchbegriff an unseren Hoster (Vercel) übertragen und kann dort in Server-Logs auftauchen.
-- Bei den DNS-Abfragen werden die geprüften Domainnamen an Cloudflare gesendet.
-- Die WHOIS-Links öffnen [who.is](https://who.is) mit der gewählten Domain.
-- Bevor Web Analytics und Speed Insights eine Seitenadresse senden, entfernen wir den Suchbegriff daraus.
+Jan Petry Professionals, Inhaber Jan Petry, Römerstraße 64, 54329 Konz, Deutschland  
+E-Mail: [info@jpprofessionals.de](mailto:info@jpprofessionals.de)
 
-### Analyse & Performance
-Wir nutzen **Vercel Web Analytics** und **Vercel Speed Insights** für anonyme Nutzungs- und Performance-Daten (Seitenaufrufe, Web Vitals). Das sind Vercel-eigene Tools, keine Werbe-Tracker.
+### Verarbeitungen
 
-- [Vercel Datenschutzerklärung](https://vercel.com/legal/privacy-policy)
-- [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy)
-- [Vercel Speed Insights](https://vercel.com/docs/speed-insights)
+**Hosting (Vercel Inc., USA).** Beim Aufruf verarbeitet Vercel als Auftragsverarbeiter IP-Adresse, Zeitpunkt, aufgerufene Adresse (bei geteilten Links samt Suchbegriff), Referrer und Browserangaben, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Aus der IP-Adresse wird das Land abgeleitet, um Besucher aus Deutschland, Österreich und der Schweiz auf die deutsche Seite zu leiten. Logs werden nur so lange gespeichert, wie es für Betrieb und Sicherheit nötig ist.
 
-### Was wir **nicht** nutzen
-- Marketing-Cookies
-- Google Analytics / GTM / Meta Pixel o. ä.
-- Cookie-basierte Spracherkennung
+**Domainprüfung (Cloudflare Inc., USA).** Dein Browser fragt den DNS-Dienst `1.1.1.1` direkt ab. Cloudflare erhält dabei deine IP-Adresse und die geprüften Domainnamen und verarbeitet sie in eigener Verantwortung; die IP-Adresse wird nach Angaben von Cloudflare innerhalb von 25 Stunden gelöscht oder anonymisiert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Bereitstellung der von dir gestarteten Prüfung).
 
-### Sprache & Theme
-- **Sprache:** nur über die URL (`/` = Englisch, `/de` = Deutsch). `detectBrowserLanguage` ist deaktiviert — kein `i18n_redirected`-Cookie.
-- **Theme:** im Browser-`localStorage` (`nuxt-color-mode`), kein Cookie.
+**Statistik (Vercel Web Analytics und Speed Insights).** Seitenaufrufe und Ladezeiten werden ohne Cookies und zusammengefasst ausgewertet, um die Seite zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Der Suchbegriff wird vorher entfernt.
 
-### Kontakt
-Über die Kontaktdaten im [Impressum](https://github.com/JPProfessionals/.github/blob/master/IMPRINT.md).
+**Speicherung im Browser.** Dein Farbschema (`localStorage`, `nuxt-color-mode`) und, wenn du die Sprache wechselst, deine Sprachwahl (Cookie `dc_locale`, 12 Monate). Beides ist für die von dir gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
+
+**E-Mail.** Wenn du uns schreibst, verarbeiten wir deine Angaben, um zu antworten (Art. 6 Abs. 1 lit. b oder f DSGVO), und löschen sie, sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten bestehen.
+
+**Übermittlung in die USA.** Vercel und Cloudflare sind nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO); ergänzend gelten EU-Standardvertragsklauseln. Näheres: [Vercel](https://vercel.com/legal/privacy-notice), [Cloudflare](https://www.cloudflare.com/privacypolicy/).
+
+### Deine Rechte
+
+Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–18, 20 DSGVO).
+
+**Widerspruchsrecht (Art. 21 DSGVO): Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen. Eine E-Mail genügt.**
+
+Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel beim [Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz](https://www.datenschutz.rlp.de).
+
+## English
+
+### Controller
+
+Jan Petry Professionals, owner Jan Petry, Römerstraße 64, 54329 Konz, Germany  
+Email: [info@jpprofessionals.de](mailto:info@jpprofessionals.de)
+
+### Processing
+
+**Hosting (Vercel Inc., USA).** When you open the site, Vercel processes your IP address, the time, the requested address (including the search for shared links), referrer and browser details as our processor to deliver the site securely (Art. 6(1)(f) GDPR). The country is derived from the IP address to send visitors from Germany, Austria and Switzerland to the German page. Logs are kept only as long as operation and security require.
+
+**Domain check (Cloudflare Inc., USA).** Your browser queries the DNS resolver `1.1.1.1` directly. Cloudflare receives your IP address and the checked domain names and processes them under its own responsibility; according to Cloudflare, the IP address is deleted or anonymised within 25 hours. Legal basis: Art. 6(1)(f) GDPR (performing the check you started).
+
+**Statistics (Vercel Web Analytics and Speed Insights).** Page views and loading times are analysed without cookies and in aggregate to improve the site (Art. 6(1)(f) GDPR). The search term is removed beforehand.
+
+**Browser storage.** Your colour scheme (`localStorage`, `nuxt-color-mode`) and, if you switch language, your choice (cookie `dc_locale`, 12 months). Both are required for the function you request (§ 25(2) no. 2 TDDDG).
+
+**Email.** If you write to us, we process what you send in order to reply (Art. 6(1)(b) or (f) GDPR) and delete it once the request is settled and no retention duty applies.
+
+**Transfers to the USA.** Vercel and Cloudflare are certified under the EU-US Data Privacy Framework (Art. 45 GDPR); EU Standard Contractual Clauses apply in addition. Details: [Vercel](https://vercel.com/legal/privacy-notice), [Cloudflare](https://www.cloudflare.com/privacypolicy/).
+
+### Your rights
+
+You have the right of access, rectification, erasure, restriction of processing and data portability (Art. 15–18, 20 GDPR).
+
+**Right to object (Art. 21 GDPR): you may object at any time, on grounds relating to your particular situation, to processing based on Art. 6(1)(f) GDPR. An email is enough.**
+
+You may lodge a complaint with a data protection authority (Art. 77 GDPR), for example the [State Commissioner for Data Protection and Freedom of Information Rhineland-Palatinate](https://www.datenschutz.rlp.de).
