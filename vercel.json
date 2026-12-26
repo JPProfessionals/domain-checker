@@ -4,6 +4,7 @@
   "outputDirectory": "dist",
   "routes": [
     { "src": "/_nuxt/(.*)", "headers": { "Cache-Control": "public, max-age=31536000, immutable" }, "continue": true },
+    { "src": "/sitemap.xml", "status": 308, "headers": { "Location": "/sitemap_index.xml" } },
     { "handle": "filesystem" },
     { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]
