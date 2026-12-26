@@ -127,7 +127,7 @@ export default defineNuxtConfig({
       },
       xFrameOptions: 'DENY',
       xContentTypeOptions: 'nosniff',
-      referrerPolicy: 'strict-origin-when-cross-origin',
+      referrerPolicy: 'strict-origin',
       permissionsPolicy: {
         camera: [],
         microphone: [],

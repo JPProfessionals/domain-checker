@@ -62,6 +62,8 @@ useHead({
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
     { name: 'theme-color', content: '#14b8a6' },
     { name: 'author', content: 'JPProfessionals' },
+    // Searches live in the URL: never send more than the origin as Referer
+    { name: 'referrer', content: 'strict-origin' },
     { name: 'robots', content: 'index, follow' },
     { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: "JPP's Domain Checker" },

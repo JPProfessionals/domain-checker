@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "nuxt dev --host localhost",
     "generate": "nuxt generate",
     "preview": "wrangler pages dev dist",
     "deploy": "wrangler pages deploy dist --project-name domain-checker",
@@ -86,7 +86,8 @@
       "glob@^13.0.0": "^14.0.6",
       "@nuxt/schema@<4.6.4": "4.6.4",
       "terser@^5.0.0": "^5.51.3",
-      "semver": ">=7.8.6"
+      "semver": ">=7.8.6",
+      "postcss-selector-parser@^7.0.0": "^7.1.8"
     }
   }
 }

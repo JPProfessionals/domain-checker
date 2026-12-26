@@ -1,21 +1,25 @@
 # JPP's Domain Checker
 
-> This Domain checker is an open source project where you can check if a domain is already in use or available to buy.
+> Open source, ad-free web app that checks whether a domain name is likely available across many TLDs.
+
+Live: https://domain.jpprofessionals.de (English), https://domain.jpprofessionals.de/de (German)
+
+## How it works
+- Lookups run in the visitor's browser against Cloudflare DNS-over-HTTPS (NS and SOA records). There is no backend and no public API.
+- The result is a DNS heuristic, not a registry or RDAP guarantee. Always confirm with a registrar before buying.
+- A failed lookup is reported as an error, never as available.
 
 ## Features
-- **Fast Lookup**: Uses Cloudflare DNS-over-HTTPS (DoH) for accurate, server-side availability checks.
-- **Multiple TLDs**: Search across multiple Top Level Domains simultaneously (Generic and Country Code).
-- **Privacy First**: No ads, no tracking of the domains you search.
+- Up to 50 TLDs per check, generic and country code.
+- Accepts a name, a domain or a pasted URL, including internationalized domain names.
+- Shareable links: `/?search=example&tlds=com,de`
 
-## Technical Details
-- Built with **Nuxt 3** and **Vue 3**.
-- UI components powered by **Nuxt UI** and Tailwind CSS.
-- Deployed on **Cloudflare Pages**.
-- Testing and coverage provided by **Vitest**.
+## Privacy
+No ads. Anonymous usage statistics via Vercel Web Analytics and Speed Insights, with the search removed from the reported address. Details: https://github.com/JPProfessionals/domain-checker/blob/main/PRIVACY.md
 
-## API Endpoints
-- `POST /api/checkDomains`: Accepts `{ domain: string, tlds: string[] }` and returns `{ domains: [{ id, domain, available }] }`.
-- `POST /api/getTlds`: Accepts `{ input: string, pageSize: number }` and returns array of supported TLDs.
+## Technical details
+- Nuxt 4, Vue 3, Nuxt UI, Tailwind CSS, tested with Vitest.
+- Statically generated and hosted on Vercel.
 
-## Source Code
-The repository is open source and can be found at: https://github.com/jpprofessionals/domain-checker
+## Source code
+https://github.com/JPProfessionals/domain-checker
