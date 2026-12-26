@@ -4,16 +4,27 @@ Lightning-fast, real-time domain availability checker powered by **DNS-over-HTTP
 
 [Live Demo](https://domain.jpprofessionals.de) · [GitHub](https://github.com/JPProfessionals/domain-checker)
 
+![Domain Checker in dark mode with results for "example"](./docs/screenshot.png)
+
 ## Features
 
-- Real-time availability checks via Cloudflare DoH (`1.1.1.1`)
-- Multi-TLD picker with search, type filters, and virtual scrolling
+- Real-time availability checks via Cloudflare DoH (`1.1.1.1`), straight from the browser
+- More than 500 TLDs in a picker with search, type filters, bulk actions, and virtual scrolling
+- Results marked as likely available, taken, or check failed, with copy, WHOIS link, and retry
+- Accepts names, full domains, URLs, and IDNs; every search gets a shareable link
 - English & German (i18n)
-- Responsive UI with dark mode (Nuxt UI)
+- Responsive UI with light and dark mode and an animated hero backdrop that respects `prefers-reduced-motion`
+- Self-hosted fonts, no external font requests
 - Client-side input validation (Zod) and TLD allowlisting
 - Security headers / CSP via `nuxt-security`
-- Static deploy to Cloudflare Pages (primary)
+- Static build: production runs on Vercel, Cloudflare Pages works too
 - Optional Docker image (nginx serving static assets)
+
+## Usage
+
+1. Type a name (`example`) or paste a domain or URL (`https://www.example.de/path`).
+2. Pick the TLDs to check, up to 50 at once. `Ctrl+I` opens the picker. A supported TLD in the input is added for you.
+3. Press Enter. Copy a likely available name, open its WHOIS page, or check again if a lookup failed.
 
 ## Privacy
 
@@ -27,19 +38,24 @@ Checks use a **DNS heuristic** (NS + SOA via DoH), not a registry or RDAP API:
 |--------|----------------|
 | NXDOMAIN / empty NS and SOA | Likely available |
 | NS or SOA present | Likely taken |
-| Lookup error | Treated as not available (fail-closed) |
+| Lookup error | Shown as "Check failed", never as available (fail-closed) |
 
 Registered names without public NS, premium/reserved names, or registry holds can be misclassified. **Always confirm with a registrar before purchasing.**
 
 ## Tech stack
 
-- **Nuxt 4** (static / Cloudflare Pages preset)
-- **Nuxt UI** + Tailwind
+- **Nuxt 4** (static output, Nitro preset `cloudflare-pages-static`)
+- **Nuxt UI 4** + **Tailwind CSS 4**
+- **Geist** and **Geist Mono**, self-hosted via Fontsource
 - **@nuxtjs/i18n**, **@nuxtjs/seo**, **nuxt-security**
 - **Zod** validation
 - **Vitest** tests
 - **pnpm** package manager
 - **Wrangler** for Pages preview/deploy
+
+## Design
+
+Colors, type, spacing, states, and motion are defined in [DESIGN.md](./DESIGN.md). The tokens live in `assets/css/main.css`, component defaults in `app.config.ts`.
 
 ## Prerequisites
 
@@ -72,9 +88,13 @@ NUXT_PUBLIC_SITE_URL=https://domain.jpprofessionals.de
 | `pnpm typecheck` | TypeScript |
 | `pnpm test` / `pnpm test:coverage` | Vitest |
 
-## Production deploy (recommended)
+## Deployment
 
-Primary target is **Cloudflare Pages** (static output from Nitro preset `cloudflare-pages-static`):
+The live site runs on **Vercel**. `middleware.ts` is a Vercel Routing Middleware: it sends first-time visitors from DE/AT/CH from `/` to `/de`, and a manual language choice always wins.
+
+### Cloudflare Pages (alternative)
+
+The static output also deploys to Cloudflare Pages (config in `wrangler.toml`), without that redirect:
 
 ```bash
 pnpm build
@@ -87,7 +107,7 @@ Or connect the GitHub repo to Cloudflare Pages and set:
 - Output directory: `dist` (Nitro `cloudflare-pages-static` preset)
 - Env: `NUXT_PUBLIC_SITE_URL`
 
-## Docker (optional)
+### Docker (optional)
 
 The image builds the static site and serves it with nginx on port **8080**:
 
@@ -96,7 +116,7 @@ docker build --build-arg NUXT_PUBLIC_SITE_URL=https://your-domain.com -t domain-
 docker run -p 8080:8080 domain-checker
 ```
 
-Prefer Cloudflare Pages for production; Docker is for local/offline demos.
+Docker is meant for local/offline demos.
 
 ## Limits & validation
 
@@ -132,3 +152,7 @@ GitHub Actions (`CI`) on `main` and pull requests: install (frozen lockfile) →
 ---
 
 Developed by [JPProfessionals](https://jpprofessionals.de)
+
+## License
+
+[MIT](./LICENSE) © JPProfessionals

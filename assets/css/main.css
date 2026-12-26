@@ -1,15 +1,151 @@
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+/* Design tokens. DESIGN.md is the source of truth for every value here. */
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Consolas, monospace;
+
+  /* Type scale: 14 / 16 / 20 / 28, hero 32 and 64 */
+  --text-2xl: 1.75rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.1;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 1.05;
+  --tracking-tight: -0.035em;
+
+  /* md: small controls, lg: fields, buttons and menus, xl: cards */
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.375rem;
+}
+
+/* Result states: text on tint */
+@theme inline {
+  --color-free: var(--status-free);
+  --color-free-tint: var(--status-free-tint);
+  --color-taken: var(--status-taken);
+  --color-taken-tint: var(--status-taken-tint);
+  --color-failed: var(--status-failed);
+  --color-failed-tint: var(--status-failed-tint);
+}
+
+:root {
+  --ui-radius: 0.4375rem;
+
+  --ui-primary: #0f766e;
+  --ui-primary-hover: color-mix(in srgb, var(--ui-primary) 88%, black);
+  --ui-success: var(--ui-primary);
+  --ui-warning: #8a4b00;
+  --ui-error: #b42318;
+  /* Teal stays the only hue, so the remaining Nuxt UI colors are neutral */
+  --ui-secondary: var(--ui-text-muted);
+  --ui-info: var(--ui-text-muted);
+
+  --ui-text-dimmed: #6b6b73;
+  --ui-text-muted: #62626a;
+  --ui-text-toned: #3f3f46;
+  --ui-text: #1d1d1f;
+  --ui-text-highlighted: #1d1d1f;
+  --ui-text-inverted: #ffffff;
+
+  --ui-bg: #f5f5f7;
+  --ui-bg-muted: #f5f5f7;
+  --ui-bg-elevated: #ffffff;
+  --ui-bg-accented: #e9e9ec;
+  --ui-bg-inverted: #1d1d1f;
+
+  --ui-border: #e3e3e7;
+  --ui-border-muted: #e9e9ec;
+  /* Outline of fields and cards: 3:1 against page and field */
+  --ui-border-accented: #8a8a92;
+  --ui-border-inverted: #1d1d1f;
+
+  /* Strength of the hero backdrop (HeroBackdrop.vue) */
+  --backdrop-dots: 0.4;
+  --backdrop-glow: 0.13;
+
+  --status-free: #115e59;
+  --status-free-tint: #e6f5f2;
+  --status-taken: #3f3f46;
+  --status-taken-tint: #e9e9ec;
+  --status-failed: #8a4b00;
+  --status-failed-tint: #fdf0d5;
+}
+
+.dark {
+  --ui-primary: #2dd4bf;
+  --ui-primary-hover: color-mix(in srgb, var(--ui-primary) 88%, white);
+  --ui-warning: #fbbf24;
+  --ui-error: #ff8a80;
+
+  --ui-text-dimmed: #93939c;
+  --ui-text-muted: #a1a1aa;
+  --ui-text-toned: #d4d4d8;
+  --ui-text: #f5f5f7;
+  --ui-text-highlighted: #f5f5f7;
+  --ui-text-inverted: #04211e;
+
+  --ui-bg: #070d0d;
+  --ui-bg-muted: #0c1413;
+  --ui-bg-elevated: #121a1a;
+  --ui-bg-accented: #212b2a;
+  --ui-bg-inverted: #f5f5f7;
+
+  --ui-border: #253030;
+  --ui-border-muted: #212b2a;
+  --ui-border-accented: #6b7876;
+  --ui-border-inverted: #f5f5f7;
+
+  --backdrop-dots: 0.75;
+  --backdrop-glow: 0.2;
+
+  --status-free: #5eead4;
+  --status-free-tint: #0f2e2a;
+  --status-taken: #d4d4d8;
+  --status-taken-tint: #212b2a;
+  --status-failed: #fbbf24;
+  --status-failed-tint: #2b2111;
+}
+
+/* One focus ring for everything. Unlayered, so it wins over the Nuxt UI outline utilities. */
+:focus-visible:not([role="dialog"]) {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+/* Navigation links would draw a second ring on their hover plane */
+:focus-visible::before {
+  outline: none;
+}
+/* The TLD search sits flush in a clipped menu */
+[data-slot="content"] input:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--radius-lg);
+}
+
 /*
- * Nuxt UI uses shade 500 in light mode, which fails WCAG AA against white
- * (emerald-500: 2.47:1). Shade 700 is >= 4.5:1. Dark mode keeps the default shade 400.
+ * Entrance of the hero. Starts partly visible and needs no JS: the text is painted with
+ * the first frame, so LCP does not wait for the animation.
  */
-:root:not(.dark) {
-  --ui-primary: var(--ui-color-primary-700);
-  --ui-secondary: var(--ui-color-secondary-700);
-  --ui-success: var(--ui-color-success-700);
-  --ui-info: var(--ui-color-info-700);
-  --ui-warning: var(--ui-color-warning-700);
-  --ui-error: var(--ui-color-error-700);
+.hero-rise {
+  animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
 }

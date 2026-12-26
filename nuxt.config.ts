@@ -29,6 +29,11 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  ui: {
+    // Geist is self-hosted via @fontsource-variable (main.css): no @nuxt/fonts, no font providers.
+    fonts: false,
+  },
+
   site: {
     url: 'https://domain.jpprofessionals.de',
     name: "JPP's Domain Checker",
@@ -103,7 +108,7 @@ export default defineNuxtConfig({
       contentSecurityPolicy: {
         'default-src': ["'self'"],
         'base-uri': ["'self'"],
-        'font-src': ["'self'", 'data:', 'https:'],
+        'font-src': ["'self'"],
         'form-action': ["'self'"],
         'frame-ancestors': ["'none'"],
         'img-src': ["'self'", 'data:', 'https:'],
