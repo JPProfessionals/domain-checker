@@ -2,7 +2,9 @@
 
 > Open source, ad-free web app that checks whether a domain name is likely available across many TLDs.
 
-Live: https://domain.jpprofessionals.de (English), https://domain.jpprofessionals.de/de (German)
+## Website
+- [Domain checker (English)](https://domain.jpprofessionals.de/): search form, results and FAQ
+- [Domain checker (German)](https://domain.jpprofessionals.de/de): the same page in German
 
 ## How it works
 - Lookups run in the visitor's browser against Cloudflare DNS-over-HTTPS (NS and SOA records). There is no backend and no public API.
@@ -22,11 +24,11 @@ Live: https://domain.jpprofessionals.de (English), https://domain.jpprofessional
 - Is it open source? Yes, under the MIT license.
 
 ## Privacy
-No ads. Anonymous usage statistics via Vercel Web Analytics and Speed Insights, with the search removed from the reported address. Details: https://github.com/JPProfessionals/domain-checker/blob/main/PRIVACY.md
+No ads. Anonymous usage statistics via Vercel Web Analytics and Speed Insights, with the search removed from the reported address. Details: [Privacy policy](https://github.com/JPProfessionals/domain-checker/blob/main/PRIVACY.md)
 
 ## Technical details
 - Nuxt 4, Vue 3, Nuxt UI, Tailwind CSS, tested with Vitest.
 - Statically generated and hosted on Vercel.
 
 ## Source code
-https://github.com/JPProfessionals/domain-checker
+- [GitHub repository](https://github.com/JPProfessionals/domain-checker): source, README and issues
